@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas</title>
+<style>
+:root{--bg:#07040a;--fg:#ffe9f3;--pink:#ff7ab8;color-scheme:dark}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Courier New",ui-monospace,monospace;overflow:hidden}
+#c{position:fixed;inset:0;touch-action:none}
+h1{position:fixed;left:0;right:0;top:3vh;margin:0;text-align:center;font-weight:700;font-size:clamp(24px,min(7vw,7vh),56px);letter-spacing:.06em;color:var(--pink);text-shadow:0 0 18px rgba(255,122,184,.55);pointer-events:none}
+#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .9s;background:radial-gradient(circle at 50% 55%,#1c0b17,var(--bg) 70%)}
+#intro.gone{opacity:0;pointer-events:none}
+#env{background:none;border:0;color:var(--fg);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px}
+#env svg{width:min(70vw,42vh,280px);height:auto;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,122,184,.35))}
+#flap{transform-box:fill-box;transform-origin:50% 0;transition:transform .8s ease,opacity .3s .5s}
+#paper{transition:transform .9s .25s ease}
+.open #flap{transform:scaleY(-1);opacity:0}
+.open #paper{transform:translateY(-42px)}
+.lbl{border:2px solid var(--pink);border-radius:999px;padding:8px 30px;font-size:20px;letter-spacing:.12em;color:var(--pink);animation:pulse 1.8s infinite}
+#env:hover .lbl,#env:focus-visible .lbl{background:var(--pink);color:var(--bg)}
+#env:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:12px}
+.open .lbl{animation:none;opacity:0;transition:opacity .3s}
+@keyframes pulse{50%{box-shadow:0 0 18px rgba(255,122,184,.6)}}
+#note{position:fixed;left:0;right:0;bottom:3vh;text-align:center;opacity:0;transition:opacity 1.4s;pointer-events:none}
+#note.show{opacity:1;pointer-events:auto}
+#note p{margin:0 0 10px;font-size:clamp(13px,3.4vw,18px)}
+#again{background:none;border:1px solid var(--pink);color:var(--pink);font:inherit;padding:6px 18px;border-radius:999px;cursor:pointer}
+#again:hover{background:var(--pink);color:var(--bg)}
+</style></head><body>
+<canvas id="c"></canvas>
+<h1>Merry Christmas</h1>
+<div id="intro"><button id="env" aria-label="Open the Christmas note">
+<svg viewBox="0 -30 200 180" aria-hidden="true">
+<rect x="10" y="38" width="180" height="102" rx="8" fill="#3a1428" stroke="#ff7ab8" stroke-width="3"/>
+<g id="paper"><rect x="28" y="48" width="144" height="80" rx="4" fill="#ffe9f3"/><text x="100" y="82" text-anchor="middle" font-family="Courier New,monospace" font-size="14" font-weight="700" fill="#c2185b">Merry Christmas</text></g>
+<path d="M10 38 L100 95 L190 38 L190 132 Q190 140 182 140 L18 140 Q10 140 10 132 Z" fill="#2a0f1e" stroke="#ff7ab8" stroke-width="3" stroke-linejoin="round"/>
+<path id="flap" d="M10 38 L100 100 L190 38 Z" fill="#4a1a33" stroke="#ff7ab8" stroke-width="3" stroke-linejoin="round"/>
+</svg><span class="lbl">Open</span></button></div>
+<div id="note"><p>Wishing you a bright, blooming holiday.</p><p style="opacity:.6;font-size:12px">Drag to turn and tilt · pinch or scroll to zoom · double-tap to reset</p><button id="again">Replay</button></div>
+<script src="script.js"></script>
+</body></html>
